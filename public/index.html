@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>llm-eval — Multi-Model Evaluator</title>
+    <meta name="description"
+        content="Evaluate multiple Ollama models side-by-side with real-time streaming and performance metrics.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <div>
+                    <h1>llm-eval</h1>
+                    <p class="subtitle">Multi-Model Evaluator &middot; Powered by pi-ai</p>
+                </div>
+            </div>
+            <div class="header-badges">
+                <span class="badge" id="provider-badge">ollama</span>
+                <span class="badge badge-accent" id="model-count-badge">0 models</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <!-- Model Selection -->
+        <section class="section" id="models-section">
+            <h2 class="section-title">
+                <span class="section-icon">📦</span> Models
+                <button class="btn btn-sm btn-ghost" id="refresh-btn" title="Refresh models">↻</button>
+            </h2>
+            <div class="model-chips" id="model-chips">
+                <div class="loading-placeholder">Detecting Ollama models...</div>
+            </div>
+        </section>
+
+        <!-- Prompt Input -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">💬</span> Prompt
+            </h2>
+            <div class="prompt-area">
+                <textarea id="prompt-input" placeholder="Enter your prompt here or pick a sample below..."
+                    rows="3"></textarea>
+
+                <div class="sample-prompts" id="sample-prompts">
+                    <span class="sample-label">Try:</span>
+                    <button class="sample-chip"
+                        data-prompt="Write a Python function to find the nth Fibonacci number using memoization. Include docstring and type hints.">🐍
+                        Fibonacci</button>
+                    <button class="sample-chip"
+                        data-prompt="Explain the difference between TCP and UDP. Use a markdown table to compare their key properties.">🌐
+                        TCP vs UDP</button>
+                    <button class="sample-chip"
+                        data-prompt="Write a short poem about debugging code at 3 AM, in the style of Edgar Allan Poe.">🎭
+                        Debug Poem</button>
+                    <button class="sample-chip"
+                        data-prompt="Create a JavaScript class for a simple stack data structure with push, pop, peek, and isEmpty methods. Add JSDoc comments.">📚
+                        Stack Class</button>
+                    <button class="sample-chip"
+                        data-prompt="Give me a recipe for mass-producing mass, like in a physicist's kitchen. Be creative and funny. Use markdown formatting with headers and bullet points.">🧪
+                        Physics Recipe</button>
+                    <button class="sample-chip"
+                        data-prompt="Explain how DNS resolution works step-by-step. Use a numbered list with emojis.">🔍
+                        DNS Explained</button>
+                    <button class="sample-chip"
+                        data-prompt="Write a bash one-liner to find the 10 largest files in the current directory tree, showing human-readable sizes. Then explain each part.">💻
+                        Bash One-liner</button>
+                    <button class="sample-chip"
+                        data-prompt="What are monads? Explain like I'm a JavaScript developer who has never heard of Haskell. Use code examples.">🧠
+                        Monads ELI5</button>
+                </div>
+
+                <div class="prompt-actions">
+                    <div class="prompt-actions-left">
+                        <label class="system-prompt-toggle">
+                            <input type="checkbox" id="custom-system-toggle">
+                            <span>Custom system prompt</span>
+                        </label>
+                        <textarea id="system-prompt-input" class="system-prompt-textarea hidden"
+                            placeholder="You are a helpful AI assistant." rows="2"></textarea>
+                    </div>
+                    <div class="prompt-actions-right">
+                        <button class="btn btn-secondary" id="evaluate-btn" disabled>
+                            <span class="btn-icon">▶</span> Evaluate
+                        </button>
+                        <button class="btn btn-primary" id="compare-btn" disabled>
+                            <span class="btn-icon">⚡</span> Compare All
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Streaming Output -->
+        <section class="section hidden" id="output-section">
+            <h2 class="section-title">
+                <span class="section-icon">📡</span> Output
+                <span class="streaming-indicator hidden" id="streaming-indicator">
+                    <span class="dot"></span> Streaming
+                </span>
+            </h2>
+            <div class="output-grid" id="output-grid"></div>
+        </section>
+
+        <!-- Metrics Table -->
+        <section class="section hidden" id="metrics-section">
+            <h2 class="section-title">
+                <span class="section-icon">📊</span> Comparison Metrics
+            </h2>
+            <div class="table-container">
+                <table class="metrics-table" id="metrics-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>In Tokens</th>
+                            <th>Out Tokens</th>
+                            <th>Total</th>
+                            <th>Latency</th>
+                            <th>TTFB</th>
+                            <th>TPS</th>
+                            <th>Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody id="metrics-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Built with <a href="https://www.npmjs.com/package/@mariozechner/pi-ai"
+                target="_blank">@mariozechner/pi-ai</a> &middot; Evaluating local <a href="https://ollama.ai"
+                target="_blank">Ollama</a> models</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

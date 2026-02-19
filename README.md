@@ -10,6 +10,10 @@
 [![Ollama](https://img.shields.io/badge/Backend-Ollama-000000?logo=ollama)](https://ollama.ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+<img width="1693" height="1560" alt="screencapture-localhost-3456-2026-02-19-19_32_31" src="https://github.com/user-attachments/assets/3919cbd5-4797-456f-90a2-0c8da81e6c62" />
+<img width="1693" height="1214" alt="screencapture-localhost-3456-2026-02-19-19_31_18" src="https://github.com/user-attachments/assets/22418391-d04f-4cfe-96dd-46116456fa2e" />
+<img width="1693" height="1560" alt="screencapture-localhost-3456-2026-02-19-19_28_24" src="https://github.com/user-attachments/assets/feb9717a-2e07-44b7-81cd-7eef332f18ad" />
+
 ---
 
 *Which local LLM is fastest for your workload? Which gives the best output? Stop guessing — measure.*
